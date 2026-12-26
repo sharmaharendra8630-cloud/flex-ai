@@ -1,13 +1,9 @@
 <div align="center">
-# Flex AI
-
-![Flex AI Live Demo](demo.gif)
-
-Your local-first Windows PC co-pilot
-
-### Your local-first Windows PC co-pilot
-
-Hindi, Hinglish, and English voice assistance with a holographic 3D avatar.
+  <h1>Flex AI</h1>
+  <p><strong>Your local-first Windows PC co-pilot</strong></p>
+  <p>Hindi, Hinglish, and English voice assistance with a holographic 3D avatar.</p>
+  <img src="demo.gif" alt="Flex AI Live Demo" width="100%" />
+</div>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
