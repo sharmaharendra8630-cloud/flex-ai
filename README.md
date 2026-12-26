@@ -1,5 +1,5 @@
 <div align="center">
-
+![Flex AI Live Demo](./demo.gif)
 # Flex AI
 
 ### Your local-first Windows PC co-pilot
