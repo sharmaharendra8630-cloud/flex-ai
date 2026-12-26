@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#050914" />
+    <meta
+      name="description"
+      content="Flex AI, a bilingual 3D voice assistant."
+    />
+    <title>Flex AI // Neural Interface</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+        }
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen bg-[#050914] text-slate-100">
+    <div class="scanlines" aria-hidden="true"></div>
+    <main class="hud-shell mx-auto flex min-h-screen max-w-7xl flex-col px-5 py-5 sm:px-8 sm:py-7">
+      <header class="flex items-center justify-between border-b border-cyan-300/10 pb-5">
+        <a class="brand flex items-center gap-3" href="#" aria-label="Flex AI home">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>
+            <span class="block text-lg font-bold tracking-[0.18em]">FLEX AI</span>
+            <span class="mono block text-[9px] tracking-[0.25em] text-cyan-100/40">NEURAL INTERFACE // 01</span>
+          </span>
+        </a>
+        <div class="flex items-center gap-3">
+          <span class="hidden mono text-[10px] tracking-[0.15em] text-slate-500 sm:block">SYSTEM LINK</span>
+          <span id="connectionDot" class="connection-dot" aria-hidden="true"></span>
+          <span id="connectionLabel" class="mono text-[10px] tracking-[0.15em] text-slate-400">CONNECTING</span>
+        </div>
+      </header>
+
+      <section class="grid flex-1 grid-cols-1 gap-8 py-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10">
+        <div class="flex min-h-[620px] flex-col">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <p class="mono text-[10px] tracking-[0.3em] text-cyan-200/50">VOICE COMPANION / BILINGUAL</p>
+              <h1 class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Your signal, amplified.</h1>
+              <p class="mt-2 max-w-xl text-sm leading-6 text-slate-400">Talk naturally in Hindi or English. Flex is listening.</p>
+            </div>
+            <button id="resetButton" class="quiet-button shrink-0" type="button" title="Clear conversation">RESET</button>
+          </div>
+
+          <div class="visual-stage relative mt-5 flex min-h-[300px] flex-1 items-center justify-center overflow-hidden sm:min-h-[380px]" aria-label="Animated 3D assistant avatar">
+            <div class="stage-grid" aria-hidden="true"></div>
+            <div class="orbit-label orbit-label-top mono" aria-hidden="true">FLEX / CORE 01</div>
+            <canvas id="scene" aria-hidden="true"></canvas>
+            <div class="stage-reticle" aria-hidden="true"><span></span></div>
+            <div class="orbit-label orbit-label-bottom mono" aria-hidden="true">
+              <span id="stateIndicator" class="state-light"></span>
+              <span id="stateLabel">IDLE</span>
+            </div>
+          </div>
+
+          <section class="transcript-panel mt-5" aria-labelledby="transcriptTitle">
+            <div class="flex items-center justify-between border-b border-white/[0.06] px-4 py-3">
+              <h2 id="transcriptTitle" class="mono text-[10px] tracking-[0.2em] text-slate-400">LIVE TRANSCRIPT</h2>
+              <span class="mono text-[9px] tracking-[0.15em] text-slate-600">ENCRYPTED SESSION</span>
+            </div>
+            <div id="transcript" class="transcript-content" aria-live="polite">
+              <p class="empty-note">Your conversation will appear here.</p>
+            </div>
+          </section>
+
+          <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+            <label class="sr-only" for="messageInput">Type a message</label>
+            <input id="messageInput" class="message-input min-w-0 flex-1" type="text" maxlength="4000" placeholder="Type a message or use your voice…" autocomplete="off" />
+            <button id="sendButton" class="send-button" type="button">
+              <span>SEND</span><span aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <button id="micButton" class="mic-button" type="button" aria-label="Start voice input" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="9" y="3" width="6" height="12" rx="3" stroke="currentColor" stroke-width="1.7" />
+                  <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                </svg>
+              </button>
+              <div>
+                <p id="micHint" class="text-xs font-medium text-slate-300">Tap to speak</p>
+                <p class="mono mt-1 text-[9px] tracking-[0.13em] text-slate-600">WEB SPEECH INPUT</p>
+              </div>
+            </div>
+            <label class="language-control mono flex items-center gap-2 text-[10px] tracking-[0.12em] text-slate-500" for="languageSelect">
+              INPUT LANGUAGE
+              <select id="languageSelect" class="language-select" aria-label="Speech input language">
+                <option value="en-US">ENGLISH</option>
+                <option value="hi-IN">हिन्दी</option>
+              </select>
+            </label>
+          </div>
+          <p id="errorMessage" class="mt-3 min-h-5 text-xs text-rose-300" role="status"></p>
+        </div>
+
+        <aside class="flex flex-col gap-4 lg:pt-[72px]">
+          <section class="side-card">
+            <div class="side-card-heading"><span class="mini-mark"></span><h2 class="mono text-[10px] tracking-[0.2em]">SYSTEM STATUS</h2></div>
+            <dl class="status-list">
+              <div><dt>CORE STATE</dt><dd id="sideState">STANDBY</dd></div>
+              <div><dt>AI PROVIDER</dt><dd id="providerLabel">—</dd></div>
+              <div><dt>VOICE CHANNEL</dt><dd id="voiceLabel">READY</dd></div>
+              <div><dt>LANGUAGE</dt><dd id="languageLabel">EN-US</dd></div>
+            </dl>
+          </section>
+          <section class="side-card">
+            <div class="side-card-heading"><span class="mini-mark"></span><h2 class="mono text-[10px] tracking-[0.2em]">QUICK COMMANDS</h2></div>
+            <ul class="command-list">
+              <li><span>“Open YouTube”</span><span class="command-arrow">↗</span></li>
+              <li><span>“What time is it?”</span><span class="command-arrow">⌁</span></li>
+              <li><span>“आज की तारीख”</span><span class="command-arrow">⌁</span></li>
+            </ul>
+          </section>
+          <p class="mono px-1 text-[9px] leading-5 tracking-[0.08em] text-slate-600">VOICE RECOGNITION IS PROVIDED BY YOUR BROWSER. AUDIO RESPONSES ARE GENERATED BY THE CONFIGURED EDGE TTS VOICE.</p>
+        </aside>
+      </section>
+
+      <footer class="flex flex-col justify-between gap-2 border-t border-cyan-300/10 pt-4 sm:flex-row">
+        <span class="mono text-[9px] tracking-[0.12em] text-slate-600">FLEX AI // PERSONAL VOICE INTERFACE</span>
+        <span class="mono text-[9px] tracking-[0.12em] text-slate-600">LOCAL SESSION MEMORY: LAST 10 TURNS</span>
+      </footer>
+    </main>
+    <audio id="responseAudio" class="sr-only" preload="none"></audio>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

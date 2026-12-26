@@ -1,0 +1,27 @@
+# Secrets and local configuration
+.env
+**/.env
+backend/.env
+
+# Virtual environments and Python cache
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Local audio, databases, and SQLite sidecar files
+*.mp3
+*.db
+*.sqlite*
+
+# Temporary screen captures and generated images
+*screenshot*.*
+screen-capture*.*
+temp-image-*.*
+tmp-image-*.*
+tmp*.png
+tmp*.jpg
+tmp*.jpeg
+*.tmp.png
+*.temp.png
